@@ -1,0 +1,32 @@
+{
+  "repoName": "fpp-now-playing-display",
+  "name": "Now Playing Display",
+  "author": "rschandl",
+  "description": "Displays song titles, artists and playback progress on an FPP RGB overlay. Reads playback information from your selected local or networked FPP player; no cloud or telemetry.",
+  "homeURL": "https://github.com/rschandl/fpp-now-playing-display",
+  "srcURL": "https://github.com/rschandl/fpp-now-playing-display.git",
+  "bugURL": "https://github.com/rschandl/fpp-now-playing-display/issues",
+  "documentation": "https://github.com/rschandl/fpp-now-playing-display/blob/main/README.md",
+  "private": true,
+  "allowUpdates": 1,
+  "releaseNotesStyle": "gitHistory",
+  "versions": [
+    {"minFPPVersion": "10.4", "maxFPPVersion": "0", "branch": "main", "sha": "", "platforms": ["Raspberry Pi"]}
+  ],
+  "dependencies": {
+    "packages": ["python3-pil", "fonts-urw-base35", "fonts-dejavu-core"]
+  },
+  "privacy": {
+    "summary": "Reads playback status from your selected FPP player when enabled or when you test the connection. No cloud services or telemetry.",
+    "sends": [{"to": "http://your selected FPP player (HTTPS if configured)", "what": "Playback status and optional media metadata requests; your ticker's network address", "why": "Retrieve the current song and timing", "alwaysOn": false}],
+    "collects": [],
+    "sensors": [],
+    "remoteAccess": "none",
+    "systemChanges": [
+      {"kind": "service", "what": "Creates a local systemd service and private Unix socket; output starts disabled"},
+      {"kind": "download", "what": "FPP installs Pillow and URW/DejaVu fonts from standard distribution apt repositories"}
+    ],
+    "closedCode": false,
+    "other": "Uses FPP's existing web interface for settings and diagnostics and writes RGB pixels to the selected local overlay. Settings persist across reinstall; uninstall removes them."
+  }
+}

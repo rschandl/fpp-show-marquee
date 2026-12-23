@@ -1,8 +1,8 @@
 {
   "repoName": "fpp-now-playing-display",
-  "name": "Now Playing Display",
+  "name": "ShowMarquee",
   "author": "rschandl",
-  "description": "Displays song titles, artists and playback progress on an FPP RGB overlay. Reads playback information from your selected local or networked FPP player; no cloud or telemetry.",
+  "description": "ShowMarquee displays song titles, artists and playback progress on an FPP RGB overlay. Reads playback information from your selected local or networked FPP player; no cloud or telemetry.",
   "homeURL": "https://github.com/rschandl/fpp-now-playing-display",
   "srcURL": "https://github.com/rschandl/fpp-now-playing-display.git",
   "bugURL": "https://github.com/rschandl/fpp-now-playing-display/issues",

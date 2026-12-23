@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rendering and FPP client for the Now Playing Display plugin."""
+"""Rendering and FPP client for the ShowMarquee plugin."""
 import json
 import logging
 import math

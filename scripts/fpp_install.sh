@@ -19,7 +19,7 @@ chown fpp:fpp "$LOGFILE"
 systemctl stop "$NAME.service" 2>/dev/null || true
 cat > "$SERVICE" <<UNIT
 [Unit]
-Description=FPP Now Playing Display
+Description=ShowMarquee
 After=network-online.target
 Wants=network-online.target
 
@@ -43,4 +43,4 @@ WantedBy=multi-user.target
 UNIT
 systemctl daemon-reload
 systemctl enable --now "$NAME.service"
-echo "Now Playing Display installed. Initial output is disabled until configured."
+echo "ShowMarquee installed. Initial output is disabled until configured."

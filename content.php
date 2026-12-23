@@ -2,7 +2,7 @@
   <div class="npd-status card mb-3">
     <div class="card-body">
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-        <h2 class="h5 mb-0">Display status</h2>
+        <h2 class="h5 mb-0">ShowMarquee status</h2>
         <span id="npdState" class="badge bg-secondary">Connecting</span>
       </div>
       <div class="npd-screen my-3"><img id="npdPreview" alt="Latest rendered pixel frame" hidden><span id="npdBlank">No active frame</span></div>

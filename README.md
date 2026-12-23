@@ -1,4 +1,6 @@
-# FPP Now Playing Display
+# ShowMarquee
+
+**A now-playing LED display for Falcon Player (FPP).**
 
 Turn an LED matrix into a compact now-playing sign for your holiday light show. This standalone [Falcon Player (FPP)](https://github.com/FalconChristmas/fpp) plugin displays the current song, artist, and playback progress from your show player — ideal for a mantel, TV stand, or indoor viewing area.
 
@@ -37,7 +39,7 @@ The reference build uses two P2.5 RGB LED panels side by side in a 3D-printed ca
 | 1 | microSD card | 16 GB or larger is a suggested starting size; use a reliable card compatible with FPP. |
 | 2 | P2.5 64 × 32 HUB75 RGB LED panels | [Amazon – 64 × 32 LED matrix](https://www.amazon.com/dp/B0BRBGHFKQ) |
 | 1 | HUB75 Raspberry Pi matrix adapter | [Amazon – RGB matrix adapter board](https://www.amazon.com/dp/B0FBKYYP15) |
-| 1 | External regulated 5 V DC power supply | Size for the combined maximum current of the panels and electronics, with headroom. Check the supply, connector, and adapter ratings. |
+| 1 | External regulated 5 V DC power supply | [Amazon – BTF-LIGHTING 5 V, 10 A, 50 W power adapter (ETL Listed, Class 2)](https://www.amazon.com/dp/B0G4KXT4BL). This is the reference build's supply, not a universal recommendation; size for the combined maximum current of your panels and electronics, with headroom. Check supply, connector, and adapter ratings. |
 | As needed | HUB75 ribbon cables, 5 V power leads, and mounting hardware | Check which items come with the panels/adapter; use appropriately rated cables and connectors. |
 | 1 | Network connection | Ethernet cable or a supported Wi-Fi adapter if the Pi lacks built-in Wi-Fi. |
 
@@ -48,11 +50,9 @@ The reference build uses two P2.5 RGB LED panels side by side in a 3D-printed ca
 | 1 spool | Black PETG filament | [Amazon – ELEGOO Rapid PETG, 1.75 mm, 1 kg](https://www.amazon.com/dp/B0CPF7FDTG) |
 | 1 sheet | Smoke-grey polycarbonate front cover | [Amazon – Robosource tinted polycarbonate, 1/16 in (approx. 1.6 mm)](https://www.amazon.com/dp/B09SFCN4B5); cut to fit the enclosure and verify the selected thickness. |
 | As needed | Metric brass heat-set inserts | [Amazon – Kadrick M2–M5 insert assortment](https://www.amazon.com/dp/B0D5V3TZLB); select the inserts matching the design. |
-| 2 | M5 threaded rods | Cut to the assembled case dimensions; verify against the CAD model. |
-| 4 each | M5 nuts and washers | For the threaded rods, as called for by the case design. |
+| 2 | M5 × 300 mm stainless-steel threaded rods (M5-0.8) | [Amazon – 4-pack of fully threaded 304 stainless steel rods with nuts](https://www.amazon.com/dp/B0C94WXMRD). Cut to the assembled case dimensions; verify against the CAD model. |
+| 4 each | M5 nuts and washers | Nuts are included with the linked threaded rods; provide washers separately if not included. Verify against the case design. |
 | As needed | M3 screws and standoffs | Verify the length, hole locations, and thread sizes on your own panels and Pi. |
-
-Additional reference purchase links (product names pending confirmation): [B0C94WXMRD](https://www.amazon.com/dp/B0C94WXMRD) and [B0G4KXT4BL](https://www.amazon.com/dp/B0G4KXT4BL).
 
 These are example components, not a mandatory shopping list. Check the product variant, panel scan type, adapter pinout, physical dimensions, and power ratings before purchasing. The listed adapter is a HUB75 interface for the Raspberry Pi; a Pico microcontroller alone cannot run this FPP plugin.
 
@@ -98,7 +98,7 @@ If FPP media storage is in a different location, adjust the paths. The ZIP metho
 
 ## Configure
 
-Open **Content Setup → Now Playing Display** on the display Pi, refreshing the page after installation.
+Open **Content Setup → ShowMarquee** on the display Pi, refreshing the page after installation.
 
 1. Leave **Enable output** unchecked at first.
 2. **Remote FPP** is selected by default. Enter your main player's IP address or base URL (or choose local FPP if appropriate). The remote address is required before testing or enabling output.

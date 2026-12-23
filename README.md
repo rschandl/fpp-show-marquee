@@ -62,11 +62,65 @@ The case is based on the [LEDBox enclosure](https://github.com/eehackspace/LEDBo
 
 ## Prepare the hardware and FPP
 
-1. Install FPP on the display Raspberry Pi.
-2. Wire and configure your HUB75 matrix according to your panel and adapter documentation. Use an appropriately rated 5 V supply, suitable wiring and a common ground.
-3. In FPP, configure the LED panel channel output for your physical layout. For two 64×32 panels side by side, use 128×32 overall and 12,288 RGB channels. Set a suitable brightness. The reference panels required **RBG** color order; test your own panels rather than assuming they use the same order.
-4. In **Input/Output Setup → Pixel Overlay Models**, enable auto-created overlays or create a matching RGB model; the reference build names it `Ticker`. Test the LED panels using FPP first, then stop the test pattern.
-5. Give your main FPP show player a stable IP address or hostname. The display Pi must be able to reach the main player's HTTP API across any VLANs. The display Pi does not need to be in Remote mode.
+Install [Falcon Player](https://github.com/FalconChristmas/fpp/releases) on the display Raspberry Pi and connect it to your network. Wire the HUB75 matrix according to the panel and adapter documentation, with an appropriately rated 5 V supply, wiring and connectors. Give your main show player a stable IP address or hostname. The display Pi must be able to reach its HTTP API; it does not need to be in Remote mode.
+
+### Step 1 — Configure the LED panel output
+
+On the display Pi, open **Input/Output Setup → Channel Outputs → LED Panels**. If necessary, click **Add Panel Matrix** and select **Hat/Cap/Cape**.
+
+This example is for the two 64 × 32 P2.5 panels listed above, connected to one HUB75 output and daisy-chained side by side. Adapt the settings if using different hardware.
+
+| Setting | Example value |
+| --- | --- |
+| Enable LED Panel Matrix | Enabled |
+| Matrix Name | Marquee |
+| Connection Type | Hat/Cap/Cape |
+| Wiring Pinout | Standard |
+| Panel Layout | W: 2, H: 1 |
+| Start Channel | 1 |
+| Channel Count (calculated) | 12,288 (4,096 RGB pixels) |
+| Model Start Corner | Top Left |
+| Matrix Gamma | 2.2 |
+| Brightness | Start at 20–30%; adjust within the panel, wiring and power supply ratings |
+| Single Panel Size (WxH) | 64 × 32, 1/16 Scan |
+| Panel Row Address Type | Standard |
+| LED Panel Type | Standard |
+| Default Panel Color Order | RBG for the reference panels |
+| Color Depth | 8 Bit |
+| GPIO Slowdown | 1 as a starting point for the Pi 2 Model B (multicore) |
+| Use CPU PWM | Unchecked |
+| Advanced Layout | Unchecked |
+
+The overall resolution is 128 × 32. Both panels should be assigned to the same output (O-1), one as P-1 and the other as P-2, with color order C-Def. Match the arrows and panel numbering to the physical orientation and cable chain; the front and back views reverse the apparent left/right order.
+
+The referenced panels use RBG, not RGB. If you are using a different panel, test red, green and blue and select the appropriate order. Wiring pinout, slowdown, scan rate and panel type can also vary by hardware.
+
+Save the settings and restart FPPD if prompted.
+
+### Step 2 — Verify the matrix
+
+Use the **Testing** dropdown on the LED Panel Matrices page, or **Status/Control → Display Testing**, to test the output at a modest brightness. Verify both panels light up, primary colors display correctly, and the panel order/orientation matches the physical assembly. Turn testing off when finished.
+
+### Step 3 — Verify the pixel overlay model
+
+Open **Input/Output Setup → Pixel Overlay Models** and enable **Create Overlays Automatically From Outputs**. With the example channel output, FPP should automatically create the following model:
+
+| Setting | Expected value |
+| --- | --- |
+| Model Name | Marquee |
+| Type | Channel |
+| Start Channel | 1 |
+| Channel Count | 12,288 |
+| Channels per Node | 3 |
+| Orientation | Horizontal |
+| Start Corner | Top Left |
+| Strings | 32 |
+| Strands | 1 |
+| Resulting resolution | 128 × 32 |
+
+There is no need to add a duplicate manual overlay. The model name is customizable; select the corresponding model when configuring ShowMarquee.
+
+For more details on other hardware configurations, see the [FPP Channel Outputs manual](https://manual.falconplayer.com/054-channel-outputs/).
 
 ## Installation
 
@@ -114,8 +168,8 @@ Adjust paths for your FPP media storage location. A ZIP-based installation does 
 Open **Content Setup → ShowMarquee** on the display Pi, refreshing the page after installation.
 
 1. Leave **Enable output** unchecked at first.
-2. **Remote FPP** is selected by default. Enter your main player's IP address or base URL (or choose local FPP if appropriate). The remote address is required before testing or enabling output.
-3. Choose the local pixel overlay model, such as `Ticker (128 × 32)`.
+2. **Remote FPP** is selected by default. Enter your main player's IP address or base URL (for example, `http://192.0.2.10` is a placeholder; use your actual player's address), or choose local FPP if appropriate. The remote address is required before testing or enabling output.
+3. Choose the local pixel overlay model, such as `Marquee (128 × 32)`.
 4. Click **Test connection**. This checks both APIs and model dimensions without sending pixels.
 5. Choose Filename metadata and **Title - Artist** if your files use this convention; for example, `Carol of the Bells - Capital Kings.mp3`.
 6. Leave auto sizing and the progress bar enabled. Text defaults to white. Choose a font (Nimbus Sans Regular or Bold are good starting points) and set your idle message.

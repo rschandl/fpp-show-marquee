@@ -72,12 +72,12 @@ The case is based on the [LEDBox enclosure](https://github.com/eehackspace/LEDBo
 
 Only install on the display Pi, not the main show player. This repository is initially private. If your FPP Plugin Manager supports authenticated private repositories and is configured with your own GitHub credentials, you can install from its plugin metadata URL:
 
-`https://raw.githubusercontent.com/rschandl/fpp-now-playing-display/main/pluginInfo.json`
+`https://raw.githubusercontent.com/rschandl/fpp-show-marquee/main/pluginInfo.json`
 
-Otherwise, the following manual method avoids giving FPP a GitHub token. On GitHub, choose **Code → Download ZIP** and extract the ZIP on your computer. Copy the extracted folder (normally `fpp-now-playing-display-main`) to the Pi using an SFTP client, or Windows PowerShell with OpenSSH:
+Otherwise, the following manual method avoids giving FPP a GitHub token. On GitHub, choose **Code → Download ZIP** and extract the ZIP on your computer. Copy the extracted folder (normally `fpp-show-marquee-main`) to the Pi using an SFTP client, or Windows PowerShell with OpenSSH:
 
 ```powershell
-scp -r "$HOME\Downloads\fpp-now-playing-display-main" fpp@FPP-Ticker:/home/fpp/
+scp -r "$HOME\Downloads\fpp-show-marquee-main" fpp@FPP-Ticker:/home/fpp/
 ssh fpp@FPP-Ticker
 ```
 
@@ -88,9 +88,9 @@ sudo apt-get update
 sudo apt-get install -y python3-pil fonts-urw-base35 fonts-dejavu-core
 mkdir -p /home/fpp/media/plugins
 # Only for a fresh install; stop if this destination already exists.
-test ! -e /home/fpp/media/plugins/fpp-now-playing-display && \
-  mv /home/fpp/fpp-now-playing-display-main /home/fpp/media/plugins/fpp-now-playing-display
-cd /home/fpp/media/plugins/fpp-now-playing-display
+test ! -e /home/fpp/media/plugins/fpp-show-marquee && \
+  mv /home/fpp/fpp-show-marquee-main /home/fpp/media/plugins/fpp-show-marquee
+cd /home/fpp/media/plugins/fpp-show-marquee
 sudo bash scripts/fpp_install.sh
 ```
 
@@ -114,9 +114,9 @@ Open **Content Setup → ShowMarquee** on the display Pi, refreshing the page af
 ## Troubleshooting
 
 ```bash
-systemctl status fpp-now-playing-display.service
-sudo journalctl -u fpp-now-playing-display.service -n 60 --no-pager
-cat /home/fpp/media/logs/plugin-fpp-now-playing-display.log
+systemctl status fpp-show-marquee.service
+sudo journalctl -u fpp-show-marquee.service -n 60 --no-pager
+cat /home/fpp/media/logs/plugin-fpp-show-marquee.log
 ```
 
 - If the page doesn't load, verify the service is active and refresh the FPP page.
@@ -126,7 +126,7 @@ cat /home/fpp/media/logs/plugin-fpp-now-playing-display.log
 - If songs alternate with another message, stop the other overlay writer rather than changing the poll interval.
 - The live preview shows pixels rendered by this service, not a camera image or proof that the hardware received them.
 
-Settings live under FPP's `plugindata/fpp-now-playing-display/config.json`. They are preserved during a normal update/reinstall; uninstall removes them. For a manually installed beta, disable output, run `sudo bash scripts/fpp_uninstall.sh` from the plugin folder, then remove that folder if desired. Other plugins and services remain untouched.
+Settings live under FPP's `plugindata/fpp-show-marquee/config.json`. They are preserved during a normal update/reinstall; uninstall removes them. For a manually installed beta, disable output, run `sudo bash scripts/fpp_uninstall.sh` from the plugin folder, then remove that folder if desired. Other plugins and services remain untouched.
 
 ## Development
 

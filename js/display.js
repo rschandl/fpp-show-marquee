@@ -4,7 +4,7 @@
     const root=document.getElementById("npd");
     if (!root) return;
     const e=id=>document.getElementById("npd"+id);
-    const base="/api/plugin/fpp-now-playing-display/";
+    const base="/api/plugin/fpp-show-marquee/";
     let loaded=false;
     const call=async(path,config)=>{
       const opts={cache:"no-store"};

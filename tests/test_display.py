@@ -40,6 +40,24 @@ class RenderTests(unittest.TestCase):
             self.assertIn("fmt=rgb", api.call_args.args[0])
             self.assertEqual(api.call_args.kwargs["raw"], bytes([255,0,0,0,255,0,0,0,255]))
 
+    def test_plugin_identity(self):
+        root = Path(__file__).resolve().parent.parent
+        info = json.loads((root / "pluginInfo.json").read_text())
+        name = "fpp-show-marquee"
+        self.assertEqual(info["repoName"], name)
+        self.assertEqual(info["name"], "ShowMarquee")
+        for field in ("homeURL", "srcURL", "bugURL", "documentation"):
+            self.assertIn("/rschandl/" + name, info[field])
+        for path, expected in [
+            ("api.php", "getEndpointsfppshowmarquee"),
+            ("api.php", "/run/" + name + "/control.sock"),
+            ("js/display.js", "/api/plugin/" + name + "/"),
+            ("menu.inc", "plugin=" + name),
+            ("scripts/fpp_install.sh", "NAME=" + name),
+            ("scripts/fpp_uninstall.sh", "NAME=" + name),
+        ]:
+            self.assertIn(expected, (root / path).read_text())
+
     def test_filename(self):
         c = R.validate_config({})
         filename, media = R.song_filename(SONG,c)
@@ -97,7 +115,7 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(D.Display(self.d.path).config["idle_message"],"Hello")
 
     def test_conflict(self):
-        with patch("daemon.legacy_running",return_value="ticker-companion.service"):
+        with patch("daemon.legacy_running",return_value="fpp-now-playing-display.service"):
             with self.assertRaises(ValueError): self.d.update({"enabled":True,"main_fpp":"http://localhost"})
         self.assertFalse(self.d.config["enabled"])
 

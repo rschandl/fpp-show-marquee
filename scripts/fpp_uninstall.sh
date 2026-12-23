@@ -1,7 +1,7 @@
 #!/bin/bash
 : "${FPPDIR:=/opt/fpp}"
 . "${FPPDIR}/scripts/common"
-NAME=fpp-now-playing-display
+NAME=fpp-show-marquee
 systemctl disable --now "$NAME.service" 2>/dev/null || true
 rm -f "/etc/systemd/system/$NAME.service"
 systemctl daemon-reload

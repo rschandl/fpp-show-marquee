@@ -1,6 +1,6 @@
 <?php
 // FPP mounts only these explicit routes. No separate HTTP listener or shell calls.
-function getEndpointsfppnowplayingdisplay() {
+function getEndpointsfppshowmarquee() {
     return array(
         array('method'=>'GET','endpoint'=>'config','callback'=>'npdGetConfig'),
         array('method'=>'POST','endpoint'=>'config','callback'=>'npdSaveConfig'),
@@ -19,7 +19,7 @@ function npdRequest($operation, $body = null) {
     if ($wire === false || strlen($wire) > 32767) {
         return json(array('error'=>'Invalid or oversized request.'));
     }
-    $stream = @stream_socket_client('unix:///run/fpp-now-playing-display/control.sock', $errno, $errstr, 2);
+    $stream = @stream_socket_client('unix:///run/fpp-show-marquee/control.sock', $errno, $errstr, 2);
     if (!$stream) {
         return json(array('error'=>'Display service is not running. Check the plugin log.'));
     }

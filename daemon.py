@@ -40,7 +40,7 @@ def save_config(path, config):
 
 
 def legacy_running():
-    for service in ("ticker-companion.service", "fpp-now-playing.service"):
+    for service in ("fpp-now-playing-display.service", "ticker-companion.service", "fpp-now-playing.service"):
         try:
             if subprocess.run(["systemctl", "is-active", "--quiet", service], timeout=2).returncode == 0:
                 return service

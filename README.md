@@ -12,7 +12,7 @@ Turn an LED matrix into a compact now-playing sign for your holiday light show. 
 
 ## Compatibility
 
-The plugin has been installed and tested on FPP 10.4 running on a Raspberry Pi 2 Model B with two 64 × 32 HUB75 panels. It is currently in public beta; other Pi models, panel combinations, and FPP versions have not yet been individually verified. FPP 10.4 or later with the bulk RGB overlay API is required.
+The plugin has been installed through FPP Plugin Manager using the metadata URL on a fresh FPP 10.4 installation and tested on a Raspberry Pi 2 Model B with two 64 × 32 HUB75 panels. It is currently in public beta; other Pi models, panel combinations, and FPP versions have not yet been individually verified. FPP 10.4 or later with the bulk RGB overlay API is required.
 
 The display reads playback status over your local network and renders it directly to its FPP pixel overlay. No additional plugins, MultiSync, copied FSEQ files, audio files on the display Pi, or internet access during playback are required.
 
@@ -138,7 +138,7 @@ Install ShowMarquee on the FPP device that drives the LED display. It does not n
 5. Wait for installation to complete. FPP installs the required system packages and starts ShowMarquee's local service. Output starts disabled on a fresh installation.
 6. Refresh the FPP interface and open **Content Setup → ShowMarquee**.
 
-No GitHub account or token is required. The display device needs internet access during installation and updates, but not during ordinary playback. The Plugin Manager installation path is being validated during public beta.
+No GitHub account or token is required. The display device needs internet access during installation and updates, but not during ordinary playback. Installation through Plugin Manager using the metadata URL has been successfully tested on a fresh FPP 10.4 installation. Updates and reinstall configuration retention remain to be validated during public beta.
 
 <details>
 <summary>Alternative: manual installation for troubleshooting</summary>

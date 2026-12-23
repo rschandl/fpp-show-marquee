@@ -18,9 +18,9 @@ NARROW_FONT = FONT_DIR / "NimbusSansNarrow-Bold.otf"
 FALLBACK_FONT = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
 
 DEFAULTS = {
-    "main_fpp": "http://localhost", "local_fpp": "http://localhost", "model": "Ticker",
+    "main_fpp": "", "local_fpp": "http://localhost", "model": "Ticker",
     "idle_message": "Welcome to our light show!", "enabled": False,
-    "font": "NimbusSans-Regular", "color": "#d6f2ff", "artist_color": None,
+    "font": "NimbusSans-Regular", "color": "#ffffff", "artist_color": None,
     "allow_condensed_font": True, "metadata_mode": "filename",
     "filename_order": "title_artist", "show_animations": False,
     "poll_interval": 2, "network_timeout": 3, "offline_timeout": 10,
@@ -38,6 +38,10 @@ def validate_config(supplied):
         raise ValueError("Unknown config keys: " + ", ".join(sorted(unknown)))
     c = dict(DEFAULTS, **supplied)
     for key in ("main_fpp", "local_fpp"):
+        if key == "main_fpp" and c[key] == "":
+            if c["enabled"]:
+                raise ValueError("Enter the remote FPP address before enabling output")
+            continue
         url = str(c[key]).rstrip("/")
         parts = urlsplit(url)
         if parts.scheme not in ("http", "https") or not parts.hostname or parts.username or parts.password or parts.path or parts.query or parts.fragment:
@@ -121,6 +125,8 @@ def dimensions(state):
 
 
 def get_status(c):
+    if not c["main_fpp"]:
+        raise ValueError("Enter the remote FPP address before testing the connection")
     return api(c["main_fpp"] + "/api/fppd/status", c["network_timeout"])
 
 

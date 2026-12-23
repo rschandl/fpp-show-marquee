@@ -19,6 +19,27 @@ MODEL = {"Name": "Ticker", "width": 128, "height": 32,
          "ChannelCountPerNode": 3, "isActive": 1}
 
 class RenderTests(unittest.TestCase):
+    def test_default_source_and_colors(self):
+        c = R.validate_config({})
+        self.assertEqual(c["main_fpp"], "")
+        self.assertEqual(c["local_fpp"], "http://localhost")
+        self.assertEqual(c["color"], "#ffffff")
+        with self.assertRaisesRegex(ValueError, "remote FPP address"):
+            R.validate_config({"enabled": True})
+        with self.assertRaisesRegex(ValueError, "remote FPP address"):
+            R.get_status(c)
+        self.assertEqual(R.validate_config({"enabled": True, "main_fpp": "http://localhost"})["main_fpp"], "http://localhost")
+        self.assertEqual(R.validate_config({"enabled": True, "main_fpp": "http://192.0.2.1", "color": "#d6f2ff"})["color"], "#d6f2ff")
+
+    def test_rgb_payload(self):
+        c = R.validate_config({})
+        f = Image.new("RGB", (3,1))
+        f.putdata([(255,0,0),(0,255,0),(0,0,255)])
+        with patch("renderer.api") as api:
+            R.send_frame(c, "http://localhost/api/overlays/model/Ticker", f)
+            self.assertIn("fmt=rgb", api.call_args.args[0])
+            self.assertEqual(api.call_args.kwargs["raw"], bytes([255,0,0,0,255,0,0,0,255]))
+
     def test_filename(self):
         c = R.validate_config({})
         filename, media = R.song_filename(SONG,c)
@@ -77,7 +98,7 @@ class ServiceTests(unittest.TestCase):
 
     def test_conflict(self):
         with patch("daemon.legacy_running",return_value="ticker-companion.service"):
-            with self.assertRaises(ValueError): self.d.update({"enabled":True})
+            with self.assertRaises(ValueError): self.d.update({"enabled":True,"main_fpp":"http://localhost"})
         self.assertFalse(self.d.config["enabled"])
 
     def test_play_idle_and_disable(self):
@@ -101,7 +122,7 @@ class ServiceTests(unittest.TestCase):
             self.assertEqual(self.d.status["state"],"disabled")
 
     def test_offline(self):
-        self.d.update({"enabled":True})
+        self.d.update({"enabled":True,"main_fpp":"http://localhost"})
         with patch("renderer.api",return_value=MODEL),patch("renderer.get_status",return_value=SONG) as get,patch("renderer.send_frame"):
             self.d.tick()
             get.side_effect=TimeoutError()

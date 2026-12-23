@@ -22,7 +22,7 @@
       <div class="row g-3">
         <div class="col-md-4">
           <label class="form-label" for="npdSource">Playback source</label>
-          <select class="form-select" id="npdSource"><option value="local">Local FPP</option><option value="remote">Remote FPP</option></select>
+          <select class="form-select" id="npdSource"><option value="remote">Remote FPP</option><option value="local">Local FPP</option></select>
         </div>
         <div class="col-md-8" id="npdRemoteWrap">
           <label class="form-label" for="npdMain">Main FPP address</label>

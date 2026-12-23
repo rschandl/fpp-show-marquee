@@ -66,11 +66,11 @@ If FPP media storage is in a different location, adjust the paths. The ZIP metho
 Open **Content Setup → Now Playing Display** on the display Pi, refreshing the page after installation.
 
 1. Leave **Enable output** unchecked at first.
-2. Pick **Remote FPP** and enter your main player's IP address or base URL (or use local FPP if appropriate).
+2. **Remote FPP** is selected by default. Enter your main player's IP address or base URL (or choose local FPP if appropriate). The remote address is required before testing or enabling output.
 3. Choose the local pixel overlay model, such as `Ticker (128 × 32)`.
 4. Click **Test connection**. This checks both APIs and model dimensions without sending pixels.
 5. Choose Filename metadata and **Title - Artist** if your files use this convention; for example, `Carol of the Bells - Capital Kings.mp3`.
-6. Leave auto sizing and the progress bar enabled. Choose a font (Nimbus Sans Regular or Bold are good starting points) and set your idle message.
+6. Leave auto sizing and the progress bar enabled. Text defaults to white. Choose a font (Nimbus Sans Regular or Bold are good starting points) and set your idle message.
 7. Stop any other process writing to that model (including Matrix Scroller output on **both** FPP devices if previously configured).
 8. Enable output, save settings, and start a song on your main player. The settings page should show the rendered frame, status and progress.
 
@@ -110,6 +110,7 @@ cat /home/fpp/media/logs/plugin-fpp-now-playing-display.log
 - If the page doesn't load, verify the service is active and refresh the FPP page.
 - If the model list is empty, configure and test the local RGB overlay.
 - If it shows idle, check that the main player is playing media and that its `/api/fppd/status` endpoint is reachable from the display Pi. Animation-only sequences are idle by default.
+- If green appears blue and blue appears green, disable the plugin output and test red, green, and blue using FPP Display Testing. If the same mismatch occurs, check the LED panel channel output color order (e.g. RGB vs RBG) and any per-panel overrides. Change the order in FPP rather than compensating in the plugin; the renderer sends standard RGB bytes. Turn test mode off before re-enabling plugin output.
 - If songs alternate with another message, stop the other overlay writer rather than changing the poll interval.
 - The live preview shows pixels rendered by this service, not a camera image or proof that the hardware received them.
 

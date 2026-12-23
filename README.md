@@ -12,7 +12,7 @@ Turn an LED matrix into a compact now-playing sign for your holiday light show. 
 
 ## Compatibility
 
-The plugin has been installed and tested on FPP 10.4 running on a Raspberry Pi 2 Model B with two 64 × 32 HUB75 panels. It is currently in private beta; other Pi models, panel combinations, and FPP versions have not yet been individually verified. FPP 10.4 or later with the bulk RGB overlay API is required.
+The plugin has been installed and tested on FPP 10.4 running on a Raspberry Pi 2 Model B with two 64 × 32 HUB75 panels. It is currently in public beta; other Pi models, panel combinations, and FPP versions have not yet been individually verified. FPP 10.4 or later with the bulk RGB overlay API is required.
 
 The display reads playback status over your local network and renders it directly to its FPP pixel overlay. No additional plugins, MultiSync, copied FSEQ files, audio files on the display Pi, or internet access during playback are required.
 
@@ -68,33 +68,46 @@ The case is based on the [LEDBox enclosure](https://github.com/eehackspace/LEDBo
 4. In **Input/Output Setup → Pixel Overlay Models**, enable auto-created overlays or create a matching RGB model; the reference build names it `Ticker`. Test the LED panels using FPP first, then stop the test pattern.
 5. Give your main FPP show player a stable IP address or hostname. The display Pi must be able to reach the main player's HTTP API across any VLANs. The display Pi does not need to be in Remote mode.
 
-## Private beta installation
+## Installation
 
-Only install on the display Pi, not the main show player. This repository is initially private. If your FPP Plugin Manager supports authenticated private repositories and is configured with your own GitHub credentials, you can install from its plugin metadata URL:
+Install ShowMarquee on the FPP device that drives the LED display. It does not need to be installed on your main show player.
 
-`https://raw.githubusercontent.com/rschandl/fpp-show-marquee/main/pluginInfo.json`
+1. In FPP, set the UI level to **Developer** (under Settings).
+2. Navigate to **Content Setup → Plugin Manager**.
+3. Paste this metadata URL into the search field:
 
-Otherwise, the following manual method avoids giving FPP a GitHub token. On GitHub, choose **Code → Download ZIP** and extract the ZIP on your computer. Copy the extracted folder (normally `fpp-show-marquee-main`) to the Pi using an SFTP client, or Windows PowerShell with OpenSSH:
+   ```text
+   https://raw.githubusercontent.com/rschandl/fpp-show-marquee/main/pluginInfo.json
+   ```
 
-```powershell
-scp -r "$HOME\Downloads\fpp-show-marquee-main" fpp@FPP-Ticker:/home/fpp/
-ssh fpp@FPP-Ticker
-```
+4. Select **Install** on the ShowMarquee card and review the privacy disclosure.
+5. Wait for installation to complete. FPP installs the required system packages and starts ShowMarquee's local service. Output starts disabled on a fresh installation.
+6. Refresh the FPP interface and open **Content Setup → ShowMarquee**.
 
-Adjust the extracted folder path and hostname as needed. On the Pi, with the normal FPP media directory layout, run:
+No GitHub account or token is required. The display device needs internet access during installation and updates, but not during ordinary playback. The Plugin Manager installation path is being validated during public beta.
+
+<details>
+<summary>Alternative: manual installation for troubleshooting</summary>
+
+Use this only if the standard Plugin Manager installation is unavailable. On GitHub, choose **Code → Download ZIP** and extract the archive. Copy the extracted folder to the display Pi with SFTP or SCP, then run these commands on a standard FPP installation:
 
 ```bash
 sudo apt-get update
 sudo apt-get install -y python3-pil fonts-urw-base35 fonts-dejavu-core
+```
+
+For a fresh install only, after confirming that `/home/fpp/media/plugins/fpp-show-marquee` does not exist:
+
+```bash
 mkdir -p /home/fpp/media/plugins
-# Only for a fresh install; stop if this destination already exists.
-test ! -e /home/fpp/media/plugins/fpp-show-marquee && \
-  mv /home/fpp/fpp-show-marquee-main /home/fpp/media/plugins/fpp-show-marquee
+mv /home/fpp/fpp-show-marquee-main /home/fpp/media/plugins/fpp-show-marquee
 cd /home/fpp/media/plugins/fpp-show-marquee
 sudo bash scripts/fpp_install.sh
 ```
 
-If FPP media storage is in a different location, adjust the paths. The ZIP method does not create a Git checkout for Plugin Manager updates. Once the plugin is publicly released, prefer the standard Plugin Manager installation and update path.
+Adjust paths for your FPP media storage location. A ZIP-based installation does not create a Git checkout for Plugin Manager updates; prefer installation through Plugin Manager for normal update support.
+
+</details>
 
 ## Configure
 
@@ -126,7 +139,7 @@ cat /home/fpp/media/logs/plugin-fpp-show-marquee.log
 - If songs alternate with another message, stop the other overlay writer rather than changing the poll interval.
 - The live preview shows pixels rendered by this service, not a camera image or proof that the hardware received them.
 
-Settings live under FPP's `plugindata/fpp-show-marquee/config.json`. They are preserved during a normal update/reinstall; uninstall removes them. For a manually installed beta, disable output, run `sudo bash scripts/fpp_uninstall.sh` from the plugin folder, then remove that folder if desired. Other plugins and services remain untouched.
+Settings live under FPP's `plugindata/fpp-show-marquee/config.json`. They are preserved during a normal update/reinstall; uninstall removes them. For a manually installed copy, disable output, run `sudo bash scripts/fpp_uninstall.sh` from the plugin folder, then remove that folder if desired. Other plugins and services remain untouched.
 
 ## Development
 

@@ -7,7 +7,7 @@
   "srcURL": "https://github.com/rschandl/fpp-show-marquee.git",
   "bugURL": "https://github.com/rschandl/fpp-show-marquee/issues",
   "documentation": "https://github.com/rschandl/fpp-show-marquee/blob/main/README.md",
-  "private": true,
+  "private": false,
   "allowUpdates": 1,
   "releaseNotesStyle": "gitHistory",
   "versions": [

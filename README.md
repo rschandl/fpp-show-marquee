@@ -1,18 +1,18 @@
 # FPP Now Playing Display
 
-A standalone Falcon Player (FPP) plugin for a small LED matrix that shows the current song, artist, and playback progress from a local or networked FPP show player.
+Turn an LED matrix into a compact now-playing sign for your holiday light show. This standalone [Falcon Player (FPP)](https://github.com/FalconChristmas/fpp) plugin displays the current song, artist, and playback progress from your show player — ideal for a mantel, TV stand, or indoor viewing area.
 
 ![Reference build on a TV stand](docs/completed-ticker.jpg)
 
 ![Simulated 128×32 playback display](docs/preview-playing.png)
 
-*Reference build and simulated appearance from the original working ticker. The new plugin uses the same rendering approach, with configurable fonts and colors.*
+*Completed reference build and simulated 128 × 32 LED display. Colors, fonts, and layout are configurable.*
 
-## Status: private beta
+## Compatibility
 
-The original companion script is working on a Raspberry Pi 2 Model B with two 64×32 RGB panels. This **new plugin** packages that approach with its own FPP settings page, installer, and service. It targets FPP 10.4 or later on Raspberry Pi, but installation, web integration and output still need to be verified on a real FPP installation before public release. FPP 10.4's bulk RGB overlay API is required.
+The plugin has been installed and tested on FPP 10.4 running on a Raspberry Pi 2 Model B with two 64 × 32 HUB75 panels. It is currently in private beta; other Pi models, panel combinations, and FPP versions have not yet been individually verified. FPP 10.4 or later with the bulk RGB overlay API is required.
 
-This plugin is independent of Matrix Scroller. It does not need MultiSync, copied FSEQ files, audio files on the display Pi, or internet access during playback.
+The display reads playback status over your local network and renders it directly to its FPP pixel overlay. No additional plugins, MultiSync, copied FSEQ files, audio files on the display Pi, or internet access during playback are required.
 
 ## Features
 
@@ -25,11 +25,46 @@ This plugin is independent of Matrix Scroller. It does not need MultiSync, copie
 - Connection test, playback status, persistent settings, and automatic service startup.
 - Starts with output disabled. No changes to other plugins or services.
 
+## Sample hardware and parts list
+
+The reference build uses two P2.5 RGB LED panels side by side in a 3D-printed case. Each panel is approximately 160 × 80 mm, for a combined active display of approximately 320 × 80 mm (12.6 × 3.1 in) and a resolution of 128 × 32.
+
+### Electronics
+
+| Qty | Component | Reference / purchase link |
+| --- | --- | --- |
+| 1 | Raspberry Pi | Raspberry Pi 2 Model B (tested); other FPP-supported models may work. |
+| 1 | microSD card | 16 GB or larger is a suggested starting size; use a reliable card compatible with FPP. |
+| 2 | P2.5 64 × 32 HUB75 RGB LED panels | [Amazon – 64 × 32 LED matrix](https://www.amazon.com/dp/B0BRBGHFKQ) |
+| 1 | HUB75 Raspberry Pi matrix adapter | [Amazon – RGB matrix adapter board](https://www.amazon.com/dp/B0FBKYYP15) |
+| 1 | External regulated 5 V DC power supply | Size for the combined maximum current of the panels and electronics, with headroom. Check the supply, connector, and adapter ratings. |
+| As needed | HUB75 ribbon cables, 5 V power leads, and mounting hardware | Check which items come with the panels/adapter; use appropriately rated cables and connectors. |
+| 1 | Network connection | Ethernet cable or a supported Wi-Fi adapter if the Pi lacks built-in Wi-Fi. |
+
+### Enclosure and assembly
+
+| Qty | Component | Reference / purchase link |
+| --- | --- | --- |
+| 1 spool | Black PETG filament | [Amazon – ELEGOO Rapid PETG, 1.75 mm, 1 kg](https://www.amazon.com/dp/B0CPF7FDTG) |
+| 1 sheet | Smoke-grey polycarbonate front cover | [Amazon – Robosource tinted polycarbonate, 1/16 in (approx. 1.6 mm)](https://www.amazon.com/dp/B09SFCN4B5); cut to fit the enclosure and verify the selected thickness. |
+| As needed | Metric brass heat-set inserts | [Amazon – Kadrick M2–M5 insert assortment](https://www.amazon.com/dp/B0D5V3TZLB); select the inserts matching the design. |
+| 2 | M5 threaded rods | Cut to the assembled case dimensions; verify against the CAD model. |
+| 4 each | M5 nuts and washers | For the threaded rods, as called for by the case design. |
+| As needed | M3 screws and standoffs | Verify the length, hole locations, and thread sizes on your own panels and Pi. |
+
+Additional reference purchase links (product names pending confirmation): [B0C94WXMRD](https://www.amazon.com/dp/B0C94WXMRD) and [B0G4KXT4BL](https://www.amazon.com/dp/B0G4KXT4BL).
+
+These are example components, not a mandatory shopping list. Check the product variant, panel scan type, adapter pinout, physical dimensions, and power ratings before purchasing. The listed adapter is a HUB75 interface for the Raspberry Pi; a Pico microcontroller alone cannot run this FPP plugin.
+
+### 3D-printable enclosure
+
+The case is based on the [LEDBox enclosure](https://github.com/eehackspace/LEDBox), also available on [Printables](https://www.printables.com/model/1871895). Download and customize the parametric model for your panels, adapter, and external power supply. See the [enclosure guide](docs/ENCLOSURE.md) for sizing, locator pins, threaded rods, and printing notes. The CAD files are available from the designer, not redistributed here.
+
 ## Prepare the hardware and FPP
 
 1. Install FPP on the display Raspberry Pi.
 2. Wire and configure your HUB75 matrix according to your panel and adapter documentation. Use an appropriately rated 5 V supply, suitable wiring and a common ground.
-3. In FPP, configure the LED panel channel output for your physical layout. For two 64×32 panels side by side, use 128×32 overall and 12,288 RGB channels. Set a suitable brightness.
+3. In FPP, configure the LED panel channel output for your physical layout. For two 64×32 panels side by side, use 128×32 overall and 12,288 RGB channels. Set a suitable brightness. The reference panels required **RBG** color order; test your own panels rather than assuming they use the same order.
 4. In **Input/Output Setup → Pixel Overlay Models**, enable auto-created overlays or create a matching RGB model; the reference build names it `Ticker`. Test the LED panels using FPP first, then stop the test pattern.
 5. Give your main FPP show player a stable IP address or hostname. The display Pi must be able to reach the main player's HTTP API across any VLANs. The display Pi does not need to be in Remote mode.
 
@@ -71,33 +106,10 @@ Open **Content Setup → Now Playing Display** on the display Pi, refreshing the
 4. Click **Test connection**. This checks both APIs and model dimensions without sending pixels.
 5. Choose Filename metadata and **Title - Artist** if your files use this convention; for example, `Carol of the Bells - Capital Kings.mp3`.
 6. Leave auto sizing and the progress bar enabled. Text defaults to white. Choose a font (Nimbus Sans Regular or Bold are good starting points) and set your idle message.
-7. Stop any other process writing to that model (including Matrix Scroller output on **both** FPP devices if previously configured).
+7. Ensure no other application or plugin is writing to the selected pixel overlay model.
 8. Enable output, save settings, and start a song on your main player. The settings page should show the rendered frame, status and progress.
 
 ![Simulated idle display](docs/preview-idle.png)
-
-### Migrating from the original companion script
-
-Keep your existing working setup intact until the new plugin passes the connection test. On the display Pi, inspect the old service:
-
-```bash
-systemctl status ticker-companion.service
-```
-
-If that is the service used by your existing installation, stop it before enabling the new plugin:
-
-```bash
-sudo systemctl disable --now ticker-companion.service
-```
-
-The plugin refuses to enable if it detects either known legacy companion service, but it cannot identify every possible competing writer. Only one application should control the overlay. If you want to roll back, first disable the new plugin's output or stop its service, then restart the original service:
-
-```bash
-sudo systemctl stop fpp-now-playing-display.service
-sudo systemctl enable --now ticker-companion.service
-```
-
-Use your actual old service name if different. Neither the installer nor uninstaller changes the old service.
 
 ## Troubleshooting
 
@@ -114,11 +126,7 @@ cat /home/fpp/media/logs/plugin-fpp-now-playing-display.log
 - If songs alternate with another message, stop the other overlay writer rather than changing the poll interval.
 - The live preview shows pixels rendered by this service, not a camera image or proof that the hardware received them.
 
-Settings live under FPP's `plugindata/fpp-now-playing-display/config.json`. They are preserved during a normal update/reinstall; uninstall removes them. For a manually installed beta, disable output, run `sudo bash scripts/fpp_uninstall.sh` from the plugin folder, then remove that folder if desired. The original companion service and Matrix Scroller remain untouched.
-
-## Hardware reference and enclosure
-
-The reference build uses a Pi 2 Model B, Seengreat RGB matrix adapter, two nominal 160×80 mm P2.5 64×32 panels, and an external power supply. See [enclosure notes](docs/ENCLOSURE.md) for the LEDBox parametric design and measurements. No proprietary CAD files are redistributed.
+Settings live under FPP's `plugindata/fpp-now-playing-display/config.json`. They are preserved during a normal update/reinstall; uninstall removes them. For a manually installed beta, disable output, run `sudo bash scripts/fpp_uninstall.sh` from the plugin folder, then remove that folder if desired. Other plugins and services remain untouched.
 
 ## Development
 
@@ -128,6 +136,6 @@ Install Python 3, Pillow and URW or DejaVu fonts. Run the mock/API-independent t
 python3 -m unittest discover -s tests -v
 ```
 
-The service uses FPP's existing local API and exposes a private Unix socket to the FPP settings page; it does not add a network listener or telemetry. Source and image rendering are local to the display device. This is a community project, not an official FPP plugin. Thanks to [Falcon Player](https://github.com/FalconChristmas/fpp), Matrix Scroller (which inspired the original project), and the [LEDBox](https://github.com/eehackspace/LEDBox) enclosure designer.
+The service uses FPP's existing local API and exposes a private Unix socket to the FPP settings page; it does not add a network listener or telemetry. Source and image rendering are local to the display device. This is a community project, not an official FPP plugin. Thanks to the [Falcon Player](https://github.com/FalconChristmas/fpp) community and the [LEDBox](https://github.com/eehackspace/LEDBox) enclosure designer.
 
 MIT license.
